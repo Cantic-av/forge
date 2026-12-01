@@ -259,7 +259,7 @@ const CORE_BIRD={n:"Bird dog",s:2,r:"6–10 / côté",lo:6,hi:10,inc:0,rest:"45 
 const PRE_REPRISE="Avant la 1re série : 10 min de marche ou de vélo. Règle chaque poste genoux pliés, dos droit, jamais dos rond. Une douleur inhabituelle : arrête la séance.";
 Object.assign(PROGRAM,{
   RA:{id:"RA",chip:"A",name:"Reprise A",tag:"Reprise",groups:"Haut soutenu · Cuisses assis · Gainage",pre:PRE_REPRISE,ex:[
-    {n:"Leg extension",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis, dos collé au dossier : aucune charge sur la colonne."},
+    {n:"Leg extension",ref:65,s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis, dos collé au dossier : aucune charge sur la colonne."},
     {n:"Tirage vertical poitrine",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Cuisses calées sous les boudins, buste droit. Tire les coudes vers les hanches, sans te pencher en arrière.",alt:["Rowing machine assise"]},
     {n:"Développé machine convergente",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Dos collé au dossier, pieds à plat. Machine plutôt qu'haltères : rien à ramasser au sol."},
     {n:"Leg curl (allongé ou assis)",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis de préférence : le bassin reste plaqué au siège."},
@@ -270,7 +270,7 @@ Object.assign(PROGRAM,{
     {n:"Leg curl (allongé ou assis)",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis de préférence : le bassin reste plaqué au siège."},
     {n:"Rowing buste soutenu",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Poitrine contre l'appui pendant toute la série.",alt:["Rowing machine assise"]},
     {n:"Développé couché machine",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Dos collé, pieds à plat.",alt:["Développé machine convergente"]},
-    {n:"Leg extension",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis, dos collé au dossier."},
+    {n:"Leg extension",ref:65,s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis, dos collé au dossier."},
     {n:"Face pull",s:2,r:"15–20",lo:15,hi:20,inc:2.5,rest:"60 s",note:"Poulie haute, buste droit."},
     {n:"Élévations latérales poulie",s:2,r:"12–20",lo:12,hi:20,inc:2.5,rest:"60 s",note:"Poulie à hauteur de hanche : règle-la genoux pliés. Léger.",alt:["Élévations latérales haltères"]},
     CORE_BIRD,CORE_SIDE]},
@@ -283,7 +283,7 @@ Object.assign(PROGRAM,{
     {n:"Extension triceps poulie",s:2,r:"10–15",lo:10,hi:15,inc:2.5,rest:"75 s",note:"Poulie HAUTE."},
     CORE_CURLUP,CORE_SIDE]},
   DB:{id:"DB",chip:"B",name:"Dos protégé B",tag:"Full",groups:"Cuisses · Dos · Pecs · Épaules · Gainage",pre:"10 min de marche ou de vélo avant la 1re série. Règle chaque poste genoux pliés, jamais dos rond.",ex:[
-    {n:"Leg extension",s:3,r:"10–15",lo:10,hi:15,inc:2.5,rest:"90 s",note:"Assis, dos collé au dossier."},
+    {n:"Leg extension",ref:65,s:3,r:"10–15",lo:10,hi:15,inc:2.5,rest:"90 s",note:"Assis, dos collé au dossier."},
     {n:"Rowing buste soutenu",s:3,r:"8–12",lo:8,hi:12,inc:2.5,rest:"2 min",note:"Poitrine contre l'appui.",alt:["Rowing machine assise"]},
     {n:"Développé couché machine",s:3,r:"8–12",lo:8,hi:12,inc:2.5,rest:"90 s",note:"Dos collé, pieds à plat.",alt:["Développé machine convergente"]},
     {n:"Mollets à la presse",s:2,r:"12–15",lo:12,hi:15,inc:5,rest:"60 s",note:"Assis, dos au dossier : aucune charge sur les épaules.",alt:["Extension mollets"]},
@@ -293,7 +293,7 @@ Object.assign(PROGRAM,{
 });
 let ORDER=["RA","RB"];const LEGACY=["FA","FB","A","B","C"];
 const chipOf=id=>(PROGRAM[id]&&PROGRAM[id].chip)||id;
-const APP_VERSION="v19";
+const APP_VERSION="v20";
 /* ===== Nutrition defaults ===== */
 const TARGET_DEFAULT={kcal:2500,protein:190,carbs:255,fat:80};
 /* Glucides et lipides ajoutés en v16 : les anciens objectifs n'ont que kcal et protéines, on complète sans rien écraser. */
@@ -421,6 +421,8 @@ function suggest(ex,name){
     if(phase.p==="R"&&r.up){const hs=heldSince(name,W0);if(hs&&dayGap(hs)<6)return{w:W0,reps:ex.hi,why:"Reprise : une seule hausse par semaine. Garde "+fmtW(W0)+" kg, vise "+ex.hi+" reps."};
       const nw=W0+Math.max(inc0,dn(W0*.1));return{w:nw,reps:ex.lo,up:true,why:"+"+fmtW(nw-W0)+" kg : la hausse de la semaine (reprise, 10 % au plus)."};}
     return r;}
+  /* ref = charge habituelle déclarée, utilisée tant que l'exercice n'a pas d'historique */
+  if(!prev&&ex.lo&&ex.ref){const inc0=ex.inc||2.5,dn=v=>Math.floor(v/inc0+1e-9)*inc0,f=phase.p==="R"?.5:.55;return{w:dn(ex.ref*f),reps:ex.lo,down:true,why:(phase.p==="R"?"Reprise":"Départ prudent")+" : "+Math.round(f*100)+" % de ta charge habituelle ("+fmtW(ex.ref)+" kg). Elle remonte chaque semaine."};}
   if(!prev&&ex.lo&&ex.inc===0)return{w:0,reps:ex.lo,why:"Poids du corps : note 0 kg. Commence à "+ex.lo+(/ s/.test(ex.r)?" secondes":" reps")+", la cible monte de 1 à chaque séance."};
   return suggestBase(ex,name);
 }
