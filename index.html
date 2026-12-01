@@ -250,9 +250,50 @@ Object.assign(PROGRAM,{
     {n:"Face pull",s:2,r:"15–20",lo:15,hi:20,inc:2.5,rest:"75 s",pair:"Poulie · élévations puis face pull, 2 tours",note:"Santé des épaules. Même poste : repos après le face pull."},
     {n:"Relevés de jambes + planche",s:2,r:"10–15",lo:10,hi:15,inc:5,rest:"60 s",note:"Pas de crunch lesté lourd ici (dos)."}]}
 });
-const ORDER=["FA","FB"],LEGACY=["A","B","C"];
+/* Dos protégé (01/12/2026). R = phase de reprise (RA/RB, 3 semaines), D = programme dos protégé (DA/DB).
+   Aucune charge sur la colonne, aucune flexion du dos chargée, plus de poulie basse à régler au sol.
+   Le gainage sans flexion remplace les crunchs. FA/FB restent dans les anciens programmes (historique). */
+const CORE_CURLUP={n:"Curl-up (gainage)",s:3,r:"6–10",lo:6,hi:10,inc:0,rest:"45 s",note:"Allongé, une jambe pliée, mains sous le bas du dos. Décolle seulement la tête et les épaules, tiens 8 à 10 s. Le bas du dos ne bouge pas. Charge : 0."};
+const CORE_SIDE={n:"Planche latérale",s:2,r:"20–40 s / côté",lo:20,hi:40,inc:0,rest:"45 s",note:"Sur l'avant-bras, corps gainé et aligné. Note les secondes dans « reps », la charge à 0. Commence sur les genoux si besoin."};
+const CORE_BIRD={n:"Bird dog",s:2,r:"6–10 / côté",lo:6,hi:10,inc:0,rest:"45 s",note:"À quatre pattes, bras et jambe opposés tendus, tiens 8 à 10 s. Le dos reste plat comme une table. Charge : 0."};
+const PRE_REPRISE="Avant la 1re série : 10 min de marche ou de vélo. Règle chaque poste genoux pliés, dos droit, jamais dos rond. Une douleur inhabituelle : arrête la séance.";
+Object.assign(PROGRAM,{
+  RA:{id:"RA",chip:"A",name:"Reprise A",tag:"Reprise",groups:"Haut soutenu · Cuisses assis · Gainage",pre:PRE_REPRISE,ex:[
+    {n:"Leg extension",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis, dos collé au dossier : aucune charge sur la colonne."},
+    {n:"Tirage vertical poitrine",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Cuisses calées sous les boudins, buste droit. Tire les coudes vers les hanches, sans te pencher en arrière.",alt:["Rowing machine assise"]},
+    {n:"Développé machine convergente",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Dos collé au dossier, pieds à plat. Machine plutôt qu'haltères : rien à ramasser au sol."},
+    {n:"Leg curl (allongé ou assis)",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis de préférence : le bassin reste plaqué au siège."},
+    {n:"Curl pupitre machine",s:2,r:"10–15",lo:10,hi:15,inc:2.5,rest:"60 s",note:"Plus de poulie basse : rien à régler près du sol.",alt:["Curl à la poulie haute","Curl incliné haltères"]},
+    {n:"Extension triceps poulie",s:2,r:"10–15",lo:10,hi:15,inc:2.5,rest:"60 s",note:"Poulie HAUTE. Buste droit, coudes fixes."},
+    CORE_CURLUP,CORE_SIDE]},
+  RB:{id:"RB",chip:"B",name:"Reprise B",tag:"Reprise",groups:"Dos soutenu · Pecs machine · Épaules · Gainage",pre:PRE_REPRISE,ex:[
+    {n:"Leg curl (allongé ou assis)",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis de préférence : le bassin reste plaqué au siège."},
+    {n:"Rowing buste soutenu",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Poitrine contre l'appui pendant toute la série.",alt:["Rowing machine assise"]},
+    {n:"Développé couché machine",s:3,r:"10–12",lo:10,hi:12,inc:2.5,rest:"90 s",note:"Dos collé, pieds à plat.",alt:["Développé machine convergente"]},
+    {n:"Leg extension",s:3,r:"12–15",lo:12,hi:15,inc:2.5,rest:"75 s",note:"Assis, dos collé au dossier."},
+    {n:"Face pull",s:2,r:"15–20",lo:15,hi:20,inc:2.5,rest:"60 s",note:"Poulie haute, buste droit."},
+    {n:"Élévations latérales poulie",s:2,r:"12–20",lo:12,hi:20,inc:2.5,rest:"60 s",note:"Poulie à hauteur de hanche : règle-la genoux pliés. Léger.",alt:["Élévations latérales haltères"]},
+    CORE_BIRD,CORE_SIDE]},
+  DA:{id:"DA",chip:"A",name:"Dos protégé A",tag:"Full",groups:"Jambes · Pecs · Dos · Bras · Gainage",pre:"10 min de marche ou de vélo avant la 1re série. Règle chaque poste genoux pliés, jamais dos rond.",ex:[
+    {n:"Presse à cuisses",s:3,r:"10–12",lo:10,hi:12,inc:5,rest:"2 min",note:"Amplitude limitée : arrête la descente avant que le bassin ne décolle du dossier (genoux vers 90°). Jamais en tout début de séance."},
+    {n:"Développé machine convergente",s:3,r:"8–12",lo:8,hi:12,inc:2.5,rest:"2 min",note:"Dos collé au dossier.",alt:["Développé incliné haltères"]},
+    {n:"Tirage vertical poitrine",s:3,r:"8–12",lo:8,hi:12,inc:2.5,rest:"2 min",note:"Buste droit, sans te pencher en arrière.",alt:["Rowing machine assise"]},
+    {n:"Leg curl (allongé ou assis)",s:3,r:"10–15",lo:10,hi:15,inc:2.5,rest:"90 s",note:"Assis de préférence."},
+    {n:"Curl pupitre machine",s:2,r:"10–15",lo:10,hi:15,inc:2.5,rest:"75 s",note:"Plus de poulie basse.",alt:["Curl à la poulie haute","Curl incliné haltères"]},
+    {n:"Extension triceps poulie",s:2,r:"10–15",lo:10,hi:15,inc:2.5,rest:"75 s",note:"Poulie HAUTE."},
+    CORE_CURLUP,CORE_SIDE]},
+  DB:{id:"DB",chip:"B",name:"Dos protégé B",tag:"Full",groups:"Cuisses · Dos · Pecs · Épaules · Gainage",pre:"10 min de marche ou de vélo avant la 1re série. Règle chaque poste genoux pliés, jamais dos rond.",ex:[
+    {n:"Leg extension",s:3,r:"10–15",lo:10,hi:15,inc:2.5,rest:"90 s",note:"Assis, dos collé au dossier."},
+    {n:"Rowing buste soutenu",s:3,r:"8–12",lo:8,hi:12,inc:2.5,rest:"2 min",note:"Poitrine contre l'appui.",alt:["Rowing machine assise"]},
+    {n:"Développé couché machine",s:3,r:"8–12",lo:8,hi:12,inc:2.5,rest:"90 s",note:"Dos collé, pieds à plat.",alt:["Développé machine convergente"]},
+    {n:"Mollets à la presse",s:2,r:"12–15",lo:12,hi:15,inc:5,rest:"60 s",note:"Assis, dos au dossier : aucune charge sur les épaules.",alt:["Extension mollets"]},
+    {n:"Élévations latérales poulie",s:2,r:"12–20",lo:12,hi:20,inc:2.5,rest:"75 s",pair:"Poulie · élévations puis face pull, 2 tours",note:"Poulie à hauteur de hanche, réglée genoux pliés. Léger.",alt:["Élévations latérales haltères"]},
+    {n:"Face pull",s:2,r:"15–20",lo:15,hi:20,inc:2.5,rest:"75 s",pair:"Poulie · élévations puis face pull, 2 tours",note:"Même poste : repos après le face pull."},
+    CORE_BIRD,CORE_SIDE]}
+});
+let ORDER=["RA","RB"];const LEGACY=["FA","FB","A","B","C"];
 const chipOf=id=>(PROGRAM[id]&&PROGRAM[id].chip)||id;
-const APP_VERSION="v18";
+const APP_VERSION="v19";
 /* ===== Nutrition defaults ===== */
 const TARGET_DEFAULT={kcal:2500,protein:190,carbs:255,fat:80};
 /* Glucides et lipides ajoutés en v16 : les anciens objectifs n'ont que kcal et protéines, on complète sans rien écraser. */
@@ -334,7 +375,7 @@ const MEASURE_DEFAULTS=[
   {id:"cuisse",name:"Tour de cuisse",unit:"cm",freq:30},
   {id:"photos",name:"Photos de suivi",unit:"",freq:30,isPhoto:true}];
 /* ===== storage ===== */
-const KMEAL="forge_meals",KEXP="forge_last_export",KL="forge_logs",KD="forge_deload",KA="forge_active",KT="forge_nutri_targets",KN="forge_nutri_log",KF="forge_foods",KSU="forge_supps_checked",KM="forge_measures",KSV="forge_foods_seedv";
+const KMEAL="forge_meals",KEXP="forge_last_export",KL="forge_logs",KD="forge_deload",KA="forge_active",KT="forge_nutri_targets",KN="forge_nutri_log",KF="forge_foods",KSU="forge_supps_checked",KM="forge_measures",KSV="forge_foods_seedv",KPH="forge_phase";
 const load=(k,def)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 /* « œ » et « æ » ne se décomposent pas en NFD : sans ce remplacement, « oeuf » ne trouvait pas « Œuf ». */
@@ -345,6 +386,9 @@ let targets=withMacros(load(KT,{...TARGET_DEFAULT})),nutriLog=load(KN,{}),meals=
 let foods=load(KF,null),foodSeed=load(KSV,foods?1:0);
 if(!foods){foods=FOOD_DEFAULTS.map(f=>({...f}));save(KF,foods);save(KSV,FOOD_SEED_VERSION);}
 else if(foodSeed<FOOD_SEED_VERSION){const haveId=new Set(foods.map(f=>f.id)),haveName=new Set(foods.map(f=>normName(f.name)));FOOD_DEFAULTS.forEach(d=>{if(!haveId.has(d.id)&&!haveName.has(normName(d.name)))foods.push({...d});});save(KF,foods);save(KSV,FOOD_SEED_VERSION);}
+/* Phase (01/12/2026) : nouvelle clé forge_phase, absente = début de la phase de reprise. */
+let phase=load(KPH,null);if(!phase||!phase.p){phase={p:"R",since:isoToday()};save(KPH,phase);}
+function setOrder(){ORDER=phase.p==="R"?["RA","RB"]:["DA","DB"];}setOrder();
 let measures=load(KM,null); if(!measures){measures=MEASURE_DEFAULTS.map(m=>({...m,history:[]}));save(KM,measures);}
 let S={tab:"train",trainView:"home",active:load(KA,null),detail:null,nutriSub:"meals",nutriDate:isoToday(),pickFood:null,pickQty:1,foodsOpen:false,measureSel:null,measureView:"list",restEnd:null,restDone:false,restTimer:null};
 if(S.active){S.tab="train";S.trainView="session";}
@@ -363,7 +407,24 @@ function lastPerf(name){for(let i=logs.length-1;i>=0;i--){const e=logs[i].exerci
 const fmtW=n=>String(Math.round(n*100)/100).replace(".",",");
 /* Double progression : haut de fourchette atteint sur toutes les séries à la charge max → palier suivant.
    Très au-dessus (> hi+3 reps) → charge recalée via Epley, plafonnée à +25 %. Sous lo → palier en dessous. */
+const RELOAD_GAP=10,LONG_BREAK=21,REPRISE_DAYS=21,REPRISE_SESS=9;
+function lastPerfDate(name){for(let i=logs.length-1;i>=0;i--){const e=logs[i].exercises.find(x=>x.n===name&&x.sets.some(s=>!s.warm));if(e)return logs[i].date;}return null;}
+/* Date depuis laquelle la charge max W est tenue sans interruption sur cet exercice */
+function heldSince(name,W){let d=null;for(let i=logs.length-1;i>=0;i--){const e=logs[i].exercises.find(x=>x.n===name);if(!e)continue;const ws=e.sets.filter(x=>!x.warm);if(!ws.length)continue;if(Math.max(...ws.map(x=>x.weight))!==W)break;d=logs[i].date;}return d;}
+const dayGap=iso=>Math.floor((Date.now()-new Date(iso).getTime())/864e5);
 function suggest(ex,name){
+  const prev=lastPerf(name),pd=lastPerfDate(name);
+  if(prev&&pd&&ex.lo){const W0=Math.max(...prev.map(x=>x.weight)),inc0=ex.inc||2.5,dn=v=>Math.floor(v/inc0+1e-9)*inc0;
+    if(W0>0&&phase.p==="R"&&pd.slice(0,10)<phase.since)return{w:Math.max(0,dn(W0*.5)),reps:ex.lo,down:true,why:"Reprise : 50 % de ta dernière charge ("+fmtW(W0)+" kg). Elle remonte chaque semaine."};
+    const gap=dayGap(pd);if(W0>0&&gap>=RELOAD_GAP)return{w:Math.max(0,dn(W0*.55)),reps:ex.lo,down:true,why:"Pause de "+gap+" jours : 55 % de ta dernière charge ("+fmtW(W0)+" kg)."};
+    const r=suggestBase(ex,name);
+    if(phase.p==="R"&&r.up){const hs=heldSince(name,W0);if(hs&&dayGap(hs)<6)return{w:W0,reps:ex.hi,why:"Reprise : une seule hausse par semaine. Garde "+fmtW(W0)+" kg, vise "+ex.hi+" reps."};
+      const nw=W0+Math.max(inc0,dn(W0*.1));return{w:nw,reps:ex.lo,up:true,why:"+"+fmtW(nw-W0)+" kg : la hausse de la semaine (reprise, 10 % au plus)."};}
+    return r;}
+  if(!prev&&ex.lo&&ex.inc===0)return{w:0,reps:ex.lo,why:"Poids du corps : note 0 kg. Commence à "+ex.lo+(/ s/.test(ex.r)?" secondes":" reps")+", la cible monte de 1 à chaque séance."};
+  return suggestBase(ex,name);
+}
+function suggestBase(ex,name){
   const prev=lastPerf(name);if(!prev||!ex.lo)return prev?{w:Math.max(...prev.map(x=>x.weight)),reps:"",why:""}:{w:"",reps:ex.lo?ex.hi:"",why:"Première fois : trouve une charge qui te laisse 1 à 2 reps en réserve à "+(ex.hi||"")+" reps."};
   const inc=ex.inc||2.5,W=Math.max(...prev.map(x=>x.weight)),atW=prev.filter(x=>x.weight===W),minR=Math.min(...atW.map(x=>x.reps)),maxR=Math.max(...atW.map(x=>x.reps));
   const down=v=>Math.floor(v/inc+1e-9)*inc;
@@ -459,14 +520,14 @@ function renderTrain(){
 function viewTrainHome(){
   const sug=suggested(),due=sinceDeload()>=21,others=ORDER.filter(id=>id!==sug);
   return '<div class="wrap"><div class="pad top fade">'+
-    '<div class="row between"><div><div class="brand">'+I.dumbbell(C("--gold"))+'<h1>FORGE</h1></div><p class="mut xs" style="margin-top:5px;letter-spacing:.02em;">Recomposition · Full body A / B</p></div>'+
+    '<div class="row between"><div><div class="brand">'+I.dumbbell(C("--gold"))+'<h1>FORGE</h1></div><p class="mut xs" style="margin-top:5px;letter-spacing:.02em;">'+(phase.p==="R"?"Phase de reprise · Reprise A / B":"Dos protégé · A / B")+'</p></div>'+
     '<button class="ghost" data-act="tview" data-v="history">'+I.timer(C("--mut"))+' Historique</button></div>'+
     '<div class="stats">'+stat(I.flame(C("--gold")),logs.filter(realLog).length,"séances")+stat(I.cal(C("--gold")),weekCount(),"cette semaine")+stat(I.rotate(C("--gold")),sinceDeload(),"avant deload")+'</div>'+
     (due?'<div class="deload">'+I.rotate(C("--goldSoft"))+'<div style="flex:1"><p class="b7 goldS sm">Semaine de deload conseillée</p><p class="mut xs" style="margin-top:4px;line-height:1.5;">~21 séances sans pause de '+DELOAD_GAP+' jours. Charges −40 % ou volume divisé par deux pendant une semaine. Récupération obligatoire.</p><button class="btn" data-act="deload">Deload effectué</button></div></div>':"")+
-    weeklyCard()+
+    phaseCard()+weeklyCard()+
     '<p class="label">Prochaine séance suggérée</p>'+scard(PROGRAM[sug],true)+
     '<p class="label">Autre séance</p><div class="stack">'+others.map(id=>scard(PROGRAM[id],false)).join("")+'</div>'+
-    '<button class="linkbtn" style="display:block;margin:16px 4px 0" data-act="legacy">'+(S.showLegacy?"Masquer":"Afficher")+' l\'ancien programme (Haut / Bas / Full)</button>'+
+    '<button class="linkbtn" style="display:block;margin:16px 4px 0" data-act="legacy">'+(S.showLegacy?"Masquer":"Afficher")+' les anciens programmes</button>'+
     (S.showLegacy?'<div class="stack" style="margin-top:12px">'+LEGACY.map(id=>scard(PROGRAM[id],false)).join("")+'</div>':"")+
     '<p class="label">Données</p><div class="card" style="padding:18px"><div class="row" style="gap:11px">'+
       '<button class="ghost" style="flex:1;justify-content:center" data-act="export-data">'+I.dl(C("--goldSoft"))+' Exporter</button>'+
@@ -476,6 +537,15 @@ function viewTrainHome(){
     '</div></div>';
 }
 const stat=(ic,v,l)=>'<div class="stat"><div class="row between">'+ic+'<span class="v tab">'+v+'</span></div><p class="mut xs" style="margin-top:4px">'+l+'</p></div>';
+function phaseSessions(){return logs.filter(l=>realLog(l)&&(l.sessionId==="RA"||l.sessionId==="RB")&&l.date.slice(0,10)>=phase.since).length;}
+function breakDays(){for(let i=logs.length-1;i>=0;i--)if(realLog(logs[i]))return dayGap(logs[i].date);return 0;}
+function phaseCard(){
+  if(phase.p==="R"){const n=phaseSessions(),d=daysSince(phase.since),ok=n>=REPRISE_SESS&&d>=REPRISE_DAYS,wk=Math.min(3,Math.floor(d/7)+1);
+    return '<div class="card" style="padding:18px;margin-top:14px"><p class="b7 goldS sm">Phase de reprise · semaine '+wk+' sur 3</p><p class="mut xs" style="margin-top:6px;line-height:1.6">'+n+' / '+REPRISE_SESS+' séances · '+Math.min(d,REPRISE_DAYS)+' / '+REPRISE_DAYS+' jours. Charges à 50 % au départ, une hausse par semaine au plus. 10 min de marche ou de vélo avant la 1re série.</p>'+
+      (ok?'<p class="mut xs" style="margin-top:10px;line-height:1.6">Reprise terminée. Passe au programme complet seulement si le dos ne t\'a plus gêné depuis une semaine.</p><button class="btn" data-act="phase-next">Passer au programme Dos protégé</button>':"")+'</div>';}
+  const b=breakDays();
+  return '<div class="card" style="padding:18px;margin-top:14px">'+(b>=LONG_BREAK?'<p class="b7 goldS sm">Pause de '+b+' jours</p><p class="mut xs" style="margin-top:6px;line-height:1.6">Après plus de '+LONG_BREAK+' jours d\'arrêt, repars par la phase de reprise : 3 semaines à charges réduites.</p>':'<p class="mut xs" style="line-height:1.6">Programme Dos protégé. Après une pause de '+RELOAD_GAP+' jours ou plus, les charges proposées repartent à 55 %.</p>')+'<button class="'+(b>=LONG_BREAK?"btn":"linkbtn")+'" style="margin-top:10px" data-act="phase-reprise">Gêne au dos ou longue pause : repartir en reprise</button></div>';
+}
 function scard(s,hi){return '<button class="scard '+(hi?"hi":"")+'" data-act="start" data-id="'+s.id+'"><div class="row" style="gap:12px"><div class="chip">'+chipOf(s.id)+'</div><div><div class="row" style="gap:8px"><span class="b7 sm">'+s.name+'</span><span class="badge mut xs">'+s.tag+'</span></div><p class="mut xs" style="margin-top:3px">'+s.groups+'</p></div></div>'+(hi?I.play(C("--gold")):I.cr(C("--mut")))+'</button>';}
 function viewSession(){
   const s=PROGRAM[S.active.sessionId],names=S.active.names||s.ex.map(e=>e.n);let total=0,done=0;
@@ -491,7 +561,7 @@ function viewSession(){
     const target=ex.lo?'<p class="target'+(sg.up?" t-up":sg.down?" t-down":"")+'"><b>'+(sg.w!==""?fmtW(sg.w)+" kg":"Charge à trouver")+' × '+(sg.reps||ex.r)+'</b><span>'+esc(sg.why)+'</span></p>':"";
     return head+'<div class="ex'+(ex.pair?" paired":"")+'"><div class="h"><div class="row" style="align-items:flex-start;gap:8px"><h3 style="flex:1">'+esc(name)+(name!==ex.n?' <span class="train-tag">remplace '+esc(ex.n)+'</span>':"")+'</h3><button class="infobtn" data-act="note" data-ex="'+ei+'" aria-label="Conseil">'+I.info(C("--mut"))+'</button></div><div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><span class="goldS b6 xs">'+ex.s+' × '+ex.r+'</span><span class="mut xs">· repos '+ex.rest+'</span></div>'+target+'<p class="note hidden" id="note-'+ei+'">'+esc(ex.note)+'</p>'+(prev?'<p class="mut xs" style="margin-top:8px"><span style="color:var(--green)">Dernière fois :</span> '+esc(fmtSets(prev))+'</p>':"")+'<div class="exbar"><button class="restbtn go" data-act="rest" data-sec="'+parseRest(ex.rest)+'">'+I.timer("#1a1407")+' Lancer le repos · '+ex.rest+'</button><button class="restbtn" data-act="add-warm" data-ex="'+ei+'">+ Échauffement</button>'+swap+'</div></div><div style="border-top:1px solid var(--line)">'+rows+'</div></div>';
   }).join("");
-  return '<div class="wrap session"><div class="shead"><div class="row between"><button class="row mut sm" style="gap:4px" data-act="quit">'+I.cl(C("--mut"))+' Quitter</button><span class="mut xs tab" id="count">'+done+'/'+total+' séries</span></div><div class="row" style="gap:12px;margin-top:12px"><div class="chip" style="background:var(--gold);color:var(--bg)">'+chipOf(s.id)+'</div><div><h2 class="b8 lg" style="line-height:1">'+s.name+'</h2><p class="mut xs" style="margin-top:4px">'+s.tag+' · '+s.groups+'</p></div></div><div class="prog"><i id="prog" style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div></div><div class="pad fade" style="padding-top:16px"><div class="stack">'+exHtml+'</div></div><div class="finish"><div class="inner"><button data-act="finish">Terminer la séance</button></div></div></div>';
+  return '<div class="wrap session"><div class="shead"><div class="row between"><button class="row mut sm" style="gap:4px" data-act="quit">'+I.cl(C("--mut"))+' Quitter</button><span class="mut xs tab" id="count">'+done+'/'+total+' séries</span></div><div class="row" style="gap:12px;margin-top:12px"><div class="chip" style="background:var(--gold);color:var(--bg)">'+chipOf(s.id)+'</div><div><h2 class="b8 lg" style="line-height:1">'+s.name+'</h2><p class="mut xs" style="margin-top:4px">'+s.tag+' · '+s.groups+'</p></div></div><div class="prog"><i id="prog" style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div></div><div class="pad fade" style="padding-top:16px">'+(s.pre?'<p class="caveat" style="margin:0 0 14px">'+esc(s.pre)+'</p>':"")+'<div class="stack">'+exHtml+'</div></div><div class="finish"><div class="inner"><button data-act="finish">Terminer la séance</button></div></div></div>';
 }
 /* ===== BILAN HEBDO ===== */
 function mondayOf(iso){const a=iso.split("-").map(Number),dt=new Date(a[0],a[1]-1,a[2]),wd=(dt.getDay()+6)%7;return addISO(iso,-wd);}
@@ -765,7 +835,7 @@ let toastUndo=null;
 function toast(m,undo){const t=document.getElementById("toast");toastUndo=undo||null;t.innerHTML='<div class="inner">'+m+(undo?'<button class="undo" data-act="undo">Annuler</button>':"")+'</div>';t.classList.remove("hidden");t.classList.add("off");void t.offsetWidth;t.classList.remove("off");clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.add("off");toastT=setTimeout(()=>{t.classList.add("hidden");toastUndo=null;},320);},undo?4000:2200);}
 document.getElementById("toast").addEventListener("click",e=>{if(e.target.closest("[data-act=undo]")&&toastUndo){const u=toastUndo;toastUndo=null;u();const t=document.getElementById("toast");clearTimeout(toastT);t.classList.add("off");toastT=setTimeout(()=>t.classList.add("hidden"),320);}});
 /* ===== backup (export / import JSON) ===== */
-const BACKUP_KEYS=[KL,KD,KA,KT,KN,KF,KSU,KM,KSV,KMEAL,KEXP];
+const BACKUP_KEYS=[KL,KD,KA,KT,KN,KF,KSU,KM,KSV,KMEAL,KEXP,KPH];
 function exportData(){
   const data={};BACKUP_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data[k]=v;});
   const payload={app:"FORGE",schema:1,exportedAt:new Date().toISOString(),data};
@@ -814,6 +884,8 @@ app.addEventListener("click",e=>{
   if(a==="open-train"){S.detail=logs.find(l=>l.id==b.dataset.id);S.trainView="detail";render();return;}
   if(a==="note"){const n=document.getElementById("note-"+b.dataset.ex);if(n)n.classList.toggle("hidden");return;}
   if(a==="rest"){startRest(+b.dataset.sec);return;}
+  if(a==="phase-next"){phase={p:"D",since:isoToday()};save(KPH,phase);setOrder();render();toast("Programme Dos protégé activé");return;}
+  if(a==="phase-reprise"){if(!confirm("Repartir pour 3 semaines de reprise, à charges réduites ?"))return;phase={p:"R",since:isoToday()};save(KPH,phase);setOrder();render();toast("Phase de reprise relancée");return;}
   if(a==="legacy"){S.showLegacy=!S.showLegacy;render();return;}
   if(a==="add-warm"){const ei=+b.dataset.ex,first=S.active.sets[ei].find(r=>!r.warm),w=first&&first.weight!==""?String(Math.round(num(first.weight)*.6/2.5)*2.5):"";S.active.sets[ei].unshift({weight:w,reps:"",done:false,warm:true});save(KA,S.active);render();return;}
   if(a==="del-warm"){S.active.sets[+b.dataset.ex].splice(+b.dataset.set,1);save(KA,S.active);render();return;}
