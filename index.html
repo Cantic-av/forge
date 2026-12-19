@@ -106,6 +106,9 @@
   .li .x{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);border:1px solid var(--line);flex:none;margin-left:12px;}
   .iconbtn{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--mut);background:rgba(0,0,0,.16);}
   .addbtn{width:100%;padding:18px;border-radius:19px;border:1px dashed var(--glassB);color:var(--goldSoft);font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.04);}
+  .med{display:flex;gap:8px;margin-top:12px;}
+  .med a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--glassB);color:var(--text);font-size:14.5px;font-weight:600;text-decoration:none;transition:transform .1s;}
+  .med a:active{transform:scale(.97);}
   .linkbtn{font-size:14.5px;color:var(--mut);text-decoration:underline;text-underline-offset:2px;padding:12px 4px;min-height:44px;}
   .supp{display:flex;align-items:flex-start;gap:13px;background:var(--card);border:1px solid var(--glassB);border-radius:22px;padding:16px 18px;box-shadow:0 10px 24px rgba(0,0,0,.22);}
   .sbox{flex:none;width:33px;height:33px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.20);display:flex;align-items:center;justify-content:center;margin-top:1px;}
@@ -331,7 +334,7 @@ Object.assign(PROGRAM,{
 });
 let ORDER=["RA","RB"];const LEGACY=["FA","FB","A","B","C"];
 const chipOf=id=>(PROGRAM[id]&&PROGRAM[id].chip)||id;
-const APP_VERSION="v25";
+const APP_VERSION="v26";
 /* ===== Nutrition defaults ===== */
 const TARGET_DEFAULT={kcal:2500,protein:190,carbs:255,fat:80};
 /* Glucides et lipides ajoutés en v16 : les anciens objectifs n'ont que kcal et protéines, on complète sans rien écraser. */
@@ -500,6 +503,8 @@ function modalNextPlan(entry){
 const fmtSets=sets=>sets.map(s=>String(s.weight).replace(".",",")+" kg × "+s.reps).join("  ·  ");
 function freqLabel(f){return f===7?"Hebdomadaire":f===14?"Tous les 15 jours":f===30?"Mensuel":"Tous les "+f+" jours";}
 const I={
+  note:c=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  mic:c=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>',
   dumbbell:c=>'<svg width="28" height="28" viewBox="8 8 48 48" fill="none" stroke="'+c+'" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 18h2a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3V21a3 3 0 0 1 3-3zM40 18h2a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3V21a3 3 0 0 1 3-3zM27 32h10M12 32h7M45 32h7"/></svg>',
   flame:c=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="'+c+'" stroke="none"><path d="M12 2c1 3-1 4-2 6s-1 4 2 4c2 0 2-2 2-2 2 2 2 4 1 6 4-1 5-5 4-8-1-2-3-3-4-6-1 1-2 2-3 1 0-3-1-4-2-1z"/></svg>',
   cal:c=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>',
@@ -564,13 +569,13 @@ function viewTrainHome(){
     '<button class="linkbtn" style="display:block;margin:16px 4px 0" data-act="legacy">'+(S.showLegacy?"Masquer":"Afficher")+' les anciens programmes</button>'+
     (S.showLegacy?'<div class="stack" style="margin-top:12px">'+LEGACY.map(id=>scard(PROGRAM[id],false)).join("")+'</div>':"");
   const dueH=due?'<div class="deload">'+I.rotate(C("--goldSoft"))+'<div style="flex:1"><p class="b7 goldS sm">Semaine de deload conseillée</p><p class="mut xs" style="margin-top:4px;line-height:1.5;">~21 séances sans pause de '+DELOAD_GAP+' jours. Charges −40 % ou volume divisé par deux pendant une semaine. Récupération obligatoire.</p><button class="btn" data-act="deload">Deload effectué</button></div></div>':"";
-  const main=pause?phaseCard()+walkCard()+weeklyCard():red?redCard()+walkCard()+phaseCard()+weeklyCard():dueH+phaseCard()+weeklyCard()+sessH;
+  const main=pause?phaseCard()+walkCard()+gainCard()+weeklyCard():red?redCard()+walkCard()+phaseCard()+weeklyCard():dueH+phaseCard()+weeklyCard()+sessH;
   return '<div class="wrap"><div class="pad top fade">'+
     '<div class="row between"><div><div class="brand">'+I.dumbbell(C("--gold"))+'<h1>Fitness</h1></div><p class="mut xs" style="margin-top:5px;letter-spacing:.02em;">'+(pause?"Repos prescrit · salle en pause":phase.p==="R"?"Phase de reprise · Reprise A / B":"Dos protégé · A / B")+'</p></div>'+
     '<button class="ghost" data-act="tview" data-v="history">'+I.timer(C("--mut"))+' Historique</button></div>'+
     syncCards()+todayCard()+
     '<div class="stats" style="margin-top:14px">'+stat(I.flame(C("--gold")),logs.filter(realLog).length,"séances")+stat(I.cal(C("--gold")),weekCount(),"cette semaine")+stat(I.rotate(C("--gold")),sinceDeload(),"avant deload")+'</div>'+
-    main+
+    main+mediaCard()+
     '<p class="label">Données</p><div class="card" style="padding:18px"><div class="row" style="gap:11px">'+
       '<button class="ghost" style="flex:1;justify-content:center" data-act="export-data">'+I.dl(C("--goldSoft"))+' Exporter</button>'+
       '<button class="ghost" style="flex:1;justify-content:center" data-act="import-data">'+I.ul(C("--mut"))+' Importer</button>'+
@@ -605,7 +610,7 @@ function viewSession(){
     const rdw=S.active.reduc&&sg.w>0?reduceW(sg.w,ex):null;const target=ex.lo?'<p class="target'+(rdw!=null?" t-down":sg.up?" t-up":sg.down?" t-down":"")+'"><b>'+(rdw!=null?fmtW(rdw)+" kg":sg.w!==""?fmtW(sg.w)+" kg":"Charge à trouver")+' × '+(sg.reps||ex.r)+'</b><span>'+(rdw!=null?"Prudence : 80 % de la charge prévue ("+fmtW(sg.w)+" kg). Pas de hausse aujourd'hui.":esc(sg.why))+'</span></p>':"";
     return head+'<div class="ex'+(ex.pair?" paired":"")+'"><div class="h"><div class="row" style="align-items:flex-start;gap:8px"><h3 style="flex:1">'+esc(name)+(name!==ex.n?' <span class="train-tag">remplace '+esc(ex.n)+'</span>':"")+'</h3><button class="infobtn" data-act="note" data-ex="'+ei+'" aria-label="Conseil">'+I.info(C("--mut"))+'</button></div><div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><span class="goldS b6 xs">'+ex.s+' × '+ex.r+'</span><span class="mut xs">· repos '+ex.rest+'</span></div>'+target+'<p class="note hidden" id="note-'+ei+'">'+esc(ex.note)+'</p>'+(prev?'<p class="mut xs" style="margin-top:8px"><span style="color:var(--green)">Dernière fois :</span> '+esc(fmtSets(prev))+'</p>':"")+'<div class="exbar"><button class="restbtn go" data-act="rest" data-sec="'+parseRest(ex.rest)+'">'+I.timer("#1a1407")+' Lancer le repos · '+ex.rest+'</button><button class="restbtn" data-act="add-warm" data-ex="'+ei+'">+ Échauffement</button>'+swap+'</div></div><div style="border-top:1px solid var(--line)">'+rows+'</div></div>';
   }).join("");
-  return '<div class="wrap session"><div class="shead"><div class="row between"><button class="row mut sm" style="gap:4px" data-act="quit">'+I.cl(C("--mut"))+' Quitter</button><span class="mut xs tab" id="count">'+done+'/'+total+' séries</span></div><div class="row" style="gap:12px;margin-top:12px"><div class="chip" style="background:var(--gold);color:var(--bg)">'+chipOf(s.id)+'</div><div><h2 class="b8 lg" style="line-height:1">'+s.name+'</h2><p class="mut xs" style="margin-top:4px">'+s.tag+' · '+s.groups+'</p></div></div><div class="prog"><i id="prog" style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div></div><div class="pad fade" style="padding-top:16px">'+(s.pre?'<p class="caveat" style="margin:0 0 14px">'+esc(s.pre)+'</p>':"")+(S.active.reduc?'<p class="caveat" style="margin:0 0 14px;border-color:rgba(227,194,114,.45)">Check-in en prudence : charges à 80 %, presse retirée, aucune hausse aujourd\'hui.</p>':"")+'<div class="stack">'+exHtml+'</div></div><div class="finish"><div class="inner"><button data-act="finish">Terminer la séance</button></div></div></div>';
+  return '<div class="wrap session"><div class="shead"><div class="row between"><button class="row mut sm" style="gap:4px" data-act="quit">'+I.cl(C("--mut"))+' Quitter</button><span class="mut xs tab" id="count">'+done+'/'+total+' séries</span></div><div class="row" style="gap:12px;margin-top:12px"><div class="chip" style="background:var(--gold);color:var(--bg)">'+chipOf(s.id)+'</div><div><h2 class="b8 lg" style="line-height:1">'+s.name+'</h2><p class="mut xs" style="margin-top:4px">'+s.tag+' · '+s.groups+'</p></div></div><div class="prog"><i id="prog" style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div>'+medBtns()+'</div><div class="pad fade" style="padding-top:16px">'+(s.pre?'<p class="caveat" style="margin:0 0 14px">'+esc(s.pre)+'</p>':"")+(S.active.reduc?'<p class="caveat" style="margin:0 0 14px;border-color:rgba(227,194,114,.45)">Check-in en prudence : charges à 80 %, presse retirée, aucune hausse aujourd\'hui.</p>':"")+'<div class="stack">'+exHtml+'</div></div><div class="finish"><div class="inner"><button data-act="finish">Terminer la séance</button></div></div></div>';
 }
 /* ===== BILAN HEBDO ===== */
 function mondayOf(iso){const a=iso.split("-").map(Number),dt=new Date(a[0],a[1]-1,a[2]),wd=(dt.getDay()+6)%7;return addISO(iso,-wd);}
@@ -886,8 +891,8 @@ let toastUndo=null;
 function toast(m,undo,label){const t=document.getElementById("toast");toastUndo=undo||null;t.innerHTML='<div class="inner">'+m+(undo?'<button class="undo" data-act="undo">'+(label||"Annuler")+'</button>':"")+'</div>';t.classList.remove("hidden");t.classList.add("off");void t.offsetWidth;t.classList.remove("off");clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.add("off");toastT=setTimeout(()=>{t.classList.add("hidden");toastUndo=null;},320);},undo?4000:2200);}
 document.getElementById("toast").addEventListener("click",e=>{if(e.target.closest("[data-act=undo]")&&toastUndo){const u=toastUndo;toastUndo=null;u();const t=document.getElementById("toast");clearTimeout(toastT);t.classList.add("off");toastT=setTimeout(()=>t.classList.add("hidden"),320);}});
 /* ===== v24 (refonte 2027) : check-in du jour, salle en pause, marche, compte à rebours du médicament ===== */
-const KCK="forge_checkin",KWK="forge_marche",KSY="forge_sync";
-let checkins=load(KCK,{}),walks=load(KWK,{});
+const KCK="forge_checkin",KWK="forge_marche",KSY="forge_sync",KGN="forge_gainage",KMED="forge_media";
+let checkins=load(KCK,{}),walks=load(KWK,{}),gain=load(KGN,{}),media=load(KMED,{});if(!gain||typeof gain!=="object")gain={};if(!gain.d||typeof gain.d!=="object")gain.d={};if(!media||typeof media!=="object")media={};
 const todayCk=()=>checkins[isoToday()]||null;
 function ckLevel(c){if(!c)return null;if(c.jambe||c.dos>=5)return"rouge";if(c.dos>=3)return"orange";return"vert";}
 const LVL={vert:{c:"var(--green)",t:"Feu vert",s:"Séance normale."},orange:{c:"var(--goldSoft)",t:"Prudence",s:"Charges à 80 %, presse retirée, aucune hausse aujourd'hui."},rouge:{c:"var(--red)",t:"Pas de salle aujourd'hui",s:"Marche douce et mobilité seulement."}};
@@ -935,6 +940,27 @@ function proposeTarget(){const t=tdeeEstimate();if(!t.tdee||t.tdee<1600||t.tdee>
   return Math.abs(k-cur)<100?null:{k,tdee:t.tdee,deficit,span:t.span};}
 function targetCard(){if(targets.propWeek===mondayOf(isoToday()))return"";const pr=proposeTarget();if(!pr)return"";const d=pr.k-targets.kcal;
   return '<div class="card" style="padding:16px 18px;margin-top:14px"><p class="b7 sm">Objectif proposé : '+pr.k.toLocaleString("fr-FR")+' kcal <span class="mut xs">('+(d>0?"+":"−")+Math.abs(d)+')</span></p><p class="mut xs" style="margin-top:6px;line-height:1.55">Dépense mesurée sur '+pr.span+' jours : '+Math.round(pr.tdee).toLocaleString("fr-FR")+' kcal/j. Perte visée : 0,5 % du poids par semaine, soit '+pr.deficit+' kcal de moins par jour. Protéines inchangées, lipides jamais sous 70 g.</p><div class="row" style="gap:8px;margin-top:12px"><button class="restbtn gold" style="flex:1" data-act="tgt-apply" data-k="'+pr.k+'">Appliquer</button><button class="restbtn" style="flex:1" data-act="tgt-skip">Pas cette semaine</button></div></div>';}
+/* v26 · Gainage doux pendant le repos prescrit : verrouillé tant que Thibaud n'a pas l'accord de son médecin. */
+const GAIN=[
+  {n:"Bird dog",d:"6 par côté, tenir 8 à 10 s",note:"À quatre pattes, bras et jambe opposés tendus. Le dos reste plat comme une table."},
+  {n:"Planche latérale sur les genoux",d:"3 × 10 s par côté",note:"Sur l'avant-bras, genoux pliés, hanches dans l'axe. Sur les pieds seulement quand c'est facile."},
+  {n:"Curl-up",d:"6 × 8 à 10 s",note:"Allongé, une jambe pliée, mains sous le bas du dos. Décolle seulement la tête et les épaules ; le bas du dos ne bouge pas."}];
+function weekGain(){const m=mondayOf(isoToday());return Object.keys(gain.d).filter(d=>d>=m&&gain.d[d]).length;}
+function gainCard(){
+  const head='<div class="row between"><p class="b7 sm">Gainage doux · 10 min</p>'+(gain.ok?'<span class="mut xs tab">'+weekGain()+' cette semaine</span>':"")+'</div>';
+  if(!gain.ok)return '<div class="card" id="gainage" style="padding:18px;margin-top:14px">'+head+'<p class="mut xs" style="margin-top:6px;line-height:1.6">Bird dog, planche latérale sur les genoux, curl-up : trois exercices sans flexion du dos. Seulement si ton médecin l\'autorise pendant le repos : pose-lui la question.</p><button class="btnG" data-act="gain-ok">Mon médecin est d\'accord</button></div>';
+  if(ckLevel(todayCk())==="rouge")return '<div class="card" id="gainage" style="padding:18px;margin-top:14px">'+head+'<p class="mut xs" style="margin-top:6px;line-height:1.6">Pas de gainage aujourd\'hui : ton check-in est au rouge.</p></div>';
+  const done=!!gain.d[isoToday()];
+  return '<div class="card" id="gainage" style="padding:18px;margin-top:14px">'+head+GAIN.map(e=>'<div style="margin-top:12px"><p class="b7 sm">'+e.n+' <span class="goldS">· '+e.d+'</span></p><p class="mut xs" style="margin-top:3px;line-height:1.55">'+esc(e.note)+'</p></div>').join("")+
+    (done?'<button class="restbtn" style="width:100%;margin-top:14px" data-act="gain-done">Fait aujourd\'hui ✓</button>':'<button class="btnG" style="width:100%" data-act="gain-done">Gainage fait</button>')+
+    '<p class="mut xs" style="margin-top:10px;line-height:1.55">Respire normalement, sans bloquer. Arrête si la douleur augmente ou descend dans la jambe.</p><button class="linkbtn" data-act="gain-off">Retirer l\'accord du médecin</button></div>';}
+/* v26 · Musique et Podcasts : une app web ne peut pas les piloter ; les boutons ouvrent l'app, ou la playlist et le podcast choisis. */
+const MED={m:{dom:"music.apple.com",sch:"music://"},p:{dom:"podcasts.apple.com",sch:"podcasts://"}};
+function medHref(k){const u=media[k];return typeof u==="string"&&u.startsWith("https://"+MED[k].dom+"/")?MED[k].sch+u.slice(8):MED[k].sch;}
+function medBtns(){return '<div class="med"><a href="'+esc(medHref("m"))+'" data-med="m">'+I.note(C("--goldSoft"))+' Musique</a><a href="'+esc(medHref("p"))+'" data-med="p">'+I.mic(C("--goldSoft"))+' Podcasts</a></div>';}
+function mediaCard(){return '<div class="card" style="padding:18px;margin-top:14px"><p class="b7 sm">Musique et podcasts</p>'+medBtns()+'<button class="linkbtn" data-act="media-set">'+(media.m||media.p?"Changer de playlist ou de podcast":"Choisir ma playlist et mon podcast")+'</button></div>';}
+function modalMedia(){
+  openModal('<div class="row between" style="margin-bottom:16px"><h3>Musique et podcasts</h3><button data-act="modal-close">'+I.x(C("--mut"))+'</button></div><div class="stack"><div class="mfield"><label>Lien de ta playlist</label><input id="md-m" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://music.apple.com/…" value="'+esc(media.m||"")+'"></div><div class="mfield"><label>Lien de ton podcast</label><input id="md-p" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://podcasts.apple.com/…" value="'+esc(media.p||"")+'"></div></div><p class="caveat">Dans Musique ou Podcasts : Partager, puis Copier le lien, et colle-le ici. Laissé vide, le bouton ouvre simplement l\'app. La lecture se pilote ensuite depuis l\'écran verrouillé, tes écouteurs ou ta montre : iOS ne laisse aucune app web commander Musique ou Podcasts.</p><div style="margin-top:16px"><button class="primary" data-act="media-save">Enregistrer</button></div>');}
 
 /* ===== v24 : analyse des repas (texte, dictée, photo) par le serveur, validée avant ajout ===== */
 function api(method,path,body,ms){
@@ -1056,7 +1082,7 @@ function syncCheck(){
     sync.conflict={rev:srv,date:r.j.date,appareil:r.j.appareil};persistSync();if(!S.active)render();});
 }
 /* ===== backup (export / import JSON) ===== */
-const BACKUP_KEYS=[KL,KD,KA,KT,KN,KF,KSU,KM,KSV,KMEAL,KEXP,KPH,KCK,KWK];
+const BACKUP_KEYS=[KL,KD,KA,KT,KN,KF,KSU,KM,KSV,KMEAL,KEXP,KPH,KCK,KWK,KGN,KMED];
 function exportData(){
   const data={};BACKUP_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data[k]=v;});
   const payload={app:"FORGE",schema:1,exportedAt:new Date().toISOString(),data};
@@ -1137,6 +1163,10 @@ app.addEventListener("click",e=>{
   if(a==="open-addmetric"){modalAddMetric();return;}
   if(a==="open-checkin"){S.ckDraft=ckDraft();modalCheckin();return;}
   if(a==="med-now"){markMed();render();toast("Noté. Café et whey dès "+hm(Date.now()+60*6e4));return;}
+  if(a==="gain-ok"){gain.ok=isoToday();save(KGN,gain);render();toast("Gainage doux ajouté",()=>{delete gain.ok;save(KGN,gain);render();});return;}
+  if(a==="gain-off"){const prev=gain.ok;delete gain.ok;save(KGN,gain);render();toast("Accord retiré",()=>{gain.ok=prev;save(KGN,gain);render();});return;}
+  if(a==="gain-done"){const d=isoToday(),was=!!gain.d[d];if(was)delete gain.d[d];else gain.d[d]=1;save(KGN,gain);render();toast(was?"Gainage décoché":"Gainage noté ✓",()=>{if(was)gain.d[d]=1;else delete gain.d[d];save(KGN,gain);render();});return;}
+  if(a==="media-set"){modalMedia();return;}
   if(a==="walk"){const d=isoToday(),m=+b.dataset.m,before=walks[d]||0;walks[d]=before+m;save(KWK,walks);render();toast("+ "+m+" min de marche",()=>{walks[d]=before;save(KWK,walks);render();});return;}
   if(a==="phase-pause"){const prev=phase;phase={p:"P",since:isoToday()};save(KPH,phase);setOrder();render();toast("Salle en pause jusqu'au feu vert",()=>{phase=prev;save(KPH,phase);setOrder();render();});return;}
   if(a==="phase-feuvert"){const prev=phase;phase={p:"R",since:isoToday()};save(KPH,phase);setOrder();render();toast("Reprise lancée : charges à 50 %",()=>{phase=prev;save(KPH,phase);setOrder();render();});return;}
@@ -1156,6 +1186,9 @@ modalEl.addEventListener("click",e=>{
   if(!b){if(!e.target.closest("[data-stop]"))closeModal();return;}
   const a=b.dataset.act;
   if(a==="modal-close"){closeModal();return;}
+  if(a==="media-save"){const rd=(id,dom)=>{const v=(document.getElementById(id).value||"").trim();if(!v)return "";const m=v.match(/https:\/\/\S+/),u=m?m[0]:"";return u.startsWith("https://"+dom+"/")?u:null;};const m=rd("md-m",MED.m.dom),pc=rd("md-p",MED.p.dom);
+    if(m===null||pc===null){toast(m===null?"Lien de playlist à copier depuis Musique (music.apple.com)":"Lien de podcast à copier depuis Podcasts (podcasts.apple.com)");return;}
+    media={};if(m)media.m=m;if(pc)media.p=pc;save(KMED,media);closeModal();render();toast("Musique et podcasts réglés");return;}
   if(a==="ck-dos"||a==="ck-stress"){S.ckDraft[a==="ck-dos"?"dos":"stress"]=+b.dataset.v;S.keepSheetScroll=true;modalCheckin();return;}
   if(a==="ck-jambe"){S.ckDraft.jambe=b.dataset.v==="1";S.keepSheetScroll=true;modalCheckin();return;}
   if(a==="ck-sleep"){S.ckDraft.sommeil=Math.max(0,Math.min(14,(S.ckDraft.sommeil||0)+parseFloat(b.dataset.d)));S.keepSheetScroll=true;modalCheckin();return;}
