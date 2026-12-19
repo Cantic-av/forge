@@ -1,7 +1,7 @@
-const CACHE = "forge-v22";
+const CACHE = "forge-v23";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
-  "./icon-180.png", "./icon-192.png", "./icon-512.png"
+  "./icon-180.png", "./icon-192.png", "./icon-512.png", "./favicon.ico"
 ];
 
 self.addEventListener("install", (e) => {
