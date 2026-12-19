@@ -1,4 +1,4 @@
-const CACHE = "forge-v21";
+const CACHE = "forge-v22";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png"
@@ -18,15 +18,25 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
+// fitness.cantic.co (v22) : l'app est derrière la connexion Face ID. Les pages de connexion ne
+// passent jamais par le service worker, et seule une vraie réponse de l'app entre dans le cache
+// (jamais une redirection vers la connexion ni la page de connexion elle-même).
+const CONNEXION = /^\/(connexion|deconnexion)(\/|$)/;
+const bonne = (resp) => resp && resp.ok && resp.type === "basic" && !resp.redirected;
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.origin === self.location.origin && CONNEXION.test(url.pathname)) return;
   // La page elle-même : réseau d'abord (nouvelle version visible dès l'ouverture), cache si hors ligne.
   if (e.request.mode === "navigate") {
     e.respondWith(
       fetch(e.request, { cache: "no-cache" })
         .then((resp) => {
-          const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put("./index.html", copy)).catch(() => {});
+          if (bonne(resp)) {
+            const copy = resp.clone();
+            caches.open(CACHE).then((c) => c.put("./index.html", copy)).catch(() => {});
+          }
           return resp;
         })
         .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
@@ -38,8 +48,10 @@ self.addEventListener("fetch", (e) => {
       if (hit) return hit;
       return fetch(e.request)
         .then((resp) => {
-          const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          if (bonne(resp)) {
+            const copy = resp.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          }
           return resp;
         })
         .catch(() => caches.match("./index.html"));
