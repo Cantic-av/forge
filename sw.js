@@ -1,4 +1,4 @@
-const CACHE = "forge-v23";
+const CACHE = "forge-v24";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./favicon.ico"
@@ -28,6 +28,8 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin === self.location.origin && CONNEXION.test(url.pathname)) return;
+  // v24 : l'API (analyse des repas, sauvegarde) ne passe jamais par le cache.
+  if (url.origin === self.location.origin && url.pathname.startsWith("/api/")) return;
   // La page elle-même : réseau d'abord (nouvelle version visible dès l'ouverture), cache si hors ligne.
   if (e.request.mode === "navigate") {
     e.respondWith(

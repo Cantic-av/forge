@@ -1,0 +1,34 @@
+# FORGE : API privée de fitness.cantic.co (analyse des repas, sauvegarde). 19/12/2026.
+# Utilisateur dynamique, état dans /var/lib/private/forge-api (lien /var/lib/forge-api), écoute sur 127.0.0.1:3260.
+# La clé API est dans /etc/forge-api/env (root, 600), lue par systemd avant le changement d'utilisateur.
+[Unit]
+Description=FORGE API (fitness.cantic.co)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/forge-api/venv/bin/python /opt/forge-api/forge_api.py
+EnvironmentFile=/etc/forge-api/env
+Environment=FORGE_ETAT=/var/lib/forge-api FORGE_PORT=3260 PYTHONUNBUFFERED=1
+DynamicUser=yes
+StateDirectory=forge-api
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryMax=512M
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
